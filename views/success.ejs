@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registration Successful | Campus Connect</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+    <!-- Header Navigation -->
+    <header>
+        <div class="nav-container">
+            <a href="/" class="logo">
+                CAMPUS<span>CONNECT</span>
+            </a>
+            <div class="nav-badge">
+                Registration Confirmed
+            </div>
+        </div>
+    </header>
+
+    <!-- Success Page Content -->
+    <main>
+        <div class="container">
+            <div class="card">
+                
+                <!-- Animated Success Badge -->
+                <div class="success-badge-container">
+                    <div class="success-badge">
+                        <svg viewBox="0 0 24 24">
+                            <polyline points="20 6 9 17 4 12"></polyline>
+                        </svg>
+                    </div>
+                </div>
+
+                <div class="card-header">
+                    <h1>Registration Successful</h1>
+                    <p style="color: #10b981; font-weight: 600; margin-top: 0.25rem;">
+                        Membership Registration Submitted Successfully
+                    </p>
+                </div>
+
+                <!-- Registration Summary Ticket -->
+                <div class="ticket">
+                    <div class="ticket-row">
+                        <div class="ticket-label">Member Name</div>
+                        <div class="ticket-value"><%= member.fullName %></div>
+                    </div>
+                    <div class="ticket-row">
+                        <div class="ticket-label">Email Address</div>
+                        <div class="ticket-value"><%= member.email %></div>
+                    </div>
+                    <div class="ticket-row">
+                        <div class="ticket-label">Department</div>
+                        <div class="ticket-value"><%= member.department %></div>
+                    </div>
+                    <div class="ticket-row">
+                        <div class="ticket-label">Year of Study</div>
+                        <div class="ticket-value"><%= member.year %></div>
+                    </div>
+                    <div class="ticket-row">
+                        <div class="ticket-label">Selected Club</div>
+                        <div class="ticket-value highlight"><%= member.club %></div>
+                    </div>
+                </div>
+
+                <!-- Action Button -->
+                <a href="/" class="btn-secondary">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M19 12H5M12 19l-7-7 7-7" stroke="currentColor"/>
+                    </svg>
+                    Register Another Member
+                </a>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; <%= new Date().getFullYear() %> Campus Connect. All rights reserved.</p>
+    </footer>
+
+</body>
+</html>

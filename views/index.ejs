@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Club Registration | Campus Connect</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+    <!-- Header Navigation -->
+    <header>
+        <div class="nav-container">
+            <a href="/" class="logo">
+                CAMPUS<span>CONNECT</span>
+            </a>
+            <div class="nav-badge">
+                Registration Portal Open
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Registration Card -->
+    <main>
+        <div class="container">
+            <div class="card">
+                <div class="card-header">
+                    <h1>Join a Club</h1>
+                    <p>Unlock new opportunities, build your network, and shape your college life.</p>
+                </div>
+
+                <!-- Server Side Error Banner -->
+                <% if (errors && errors.length > 0) { %>
+                    <div class="error-box">
+                        <ul>
+                            <% errors.forEach(function(error) { %>
+                                <li><%= error %></li>
+                            <% }); %>
+                        </ul>
+                    </div>
+                <% } %>
+
+                <form action="/register" method="POST">
+                    
+                    <!-- Full Name -->
+                    <div class="form-group">
+                        <label for="fullName" class="form-label">Full Name</label>
+                        <div class="input-wrapper">
+                            <input 
+                                type="text" 
+                                id="fullName" 
+                                name="fullName" 
+                                class="form-control" 
+                                placeholder="John Doe" 
+                                value="<%= data.fullName || '' %>"
+                                required
+                            >
+                            <span class="input-icon">👤</span>
+                        </div>
+                    </div>
+
+                    <!-- Email Address -->
+                    <div class="form-group">
+                        <label for="email" class="form-label">Email Address</label>
+                        <div class="input-wrapper">
+                            <input 
+                                type="email" 
+                                id="email" 
+                                name="email" 
+                                class="form-control" 
+                                placeholder="john.doe@college.edu" 
+                                value="<%= data.email || '' %>"
+                                required
+                            >
+                            <span class="input-icon">✉️</span>
+                        </div>
+                    </div>
+
+                    <!-- Department -->
+                    <div class="form-group">
+                        <label for="department" class="form-label">Department</label>
+                        <div class="input-wrapper">
+                            <input 
+                                type="text" 
+                                id="department" 
+                                name="department" 
+                                class="form-control" 
+                                placeholder="e.g. Computer Science" 
+                                value="<%= data.department || '' %>"
+                                required
+                            >
+                            <span class="input-icon">🏫</span>
+                        </div>
+                    </div>
+
+                    <!-- Year of Study -->
+                    <div class="form-group">
+                        <label for="year" class="form-label">Year of Study</label>
+                        <div class="input-wrapper">
+                            <select id="year" name="year" class="form-control" required>
+                                <option value="" disabled <%= !data.year ? 'selected' : '' %>>Select your year</option>
+                                <option value="1st Year" <%= data.year === '1st Year' ? 'selected' : '' %>>1st Year</option>
+                                <option value="2nd Year" <%= data.year === '2nd Year' ? 'selected' : '' %>>2nd Year</option>
+                                <option value="3rd Year" <%= data.year === '3rd Year' ? 'selected' : '' %>>3rd Year</option>
+                                <option value="4th Year" <%= data.year === '4th Year' ? 'selected' : '' %>>4th Year</option>
+                            </select>
+                            <span class="input-icon">📅</span>
+                        </div>
+                    </div>
+
+                    <!-- Club Selection -->
+                    <div class="form-group">
+                        <label for="club" class="form-label">Club Selection</label>
+                        <div class="input-wrapper">
+                            <select id="club" name="club" class="form-control" required>
+                                <option value="" disabled <%= !data.club ? 'selected' : '' %>>Choose a club</option>
+                                <option value="Coding Club" <%= data.club === 'Coding Club' ? 'selected' : '' %>>Coding Club</option>
+                                <option value="Dance Club" <%= data.club === 'Dance Club' ? 'selected' : '' %>>Dance Club</option>
+                                <option value="Music Club" <%= data.club === 'Music Club' ? 'selected' : '' %>>Music Club</option>
+                                <option value="NSS" <%= data.club === 'NSS' ? 'selected' : '' %>>NSS</option>
+                                <option value="Sports Club" <%= data.club === 'Sports Club' ? 'selected' : '' %>>Sports Club</option>
+                            </select>
+                            <span class="input-icon">🏆</span>
+                        </div>
+                    </div>
+
+                    <!-- Submit Button -->
+                    <button type="submit" class="btn-submit" id="btn-submit">
+                        Submit Registration
+                        <svg viewBox="0 0 24 24">
+                            <path d="M5 12h14M12 5l7 7-7 7" stroke="currentColor"/>
+                        </svg>
+                    </button>
+                </form>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; <%= new Date().getFullYear() %> Campus Connect. All rights reserved.</p>
+    </footer>
+
+</body>
+</html>
